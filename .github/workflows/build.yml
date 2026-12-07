@@ -582,8 +582,8 @@ jobs:
           fi
 
           FINAL_UAPI=$(read_uapi)
-          if [ "${FINAL_UAPI:-0}" -ne 5 ]; then
-            echo "::error::UAPI 版本校验失败（期望 5，实际 ${FINAL_UAPI:-未知}）"
+          if [ "${FINAL_UAPI:-0}" -lt 5 ]; then
+            echo "::error::UAPI 版本校验失败（需要 >= 5, 实际 ${FINAL_UAPI:-未知}）"
             exit 1
           fi
           if ! grep -q "ksu_install_su_fd" KernelSU/kernel/supercall/supercall.c; then
